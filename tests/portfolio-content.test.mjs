@@ -43,7 +43,8 @@ test('stale or misleading portfolio claims stay out of the public build', () => 
 });
 
 test('the service worker cache is bumped for the content release', () => {
-  assert.match(sw, /pasolini-flexible-release-20261122-r18/);
+  assert.match(sw, /pasolini-flexible-release-20261204-r19/);
+  assert.doesNotMatch(sw, /pasolini-flexible-release-20261122-r18/);
   assert.doesNotMatch(sw, /pasolini-flexible-release-20261122-r17/);
   assert.doesNotMatch(sw, /pasolini-flexible-release-20261105-r16/);
 });
@@ -192,4 +193,19 @@ test('social previews declare a publicly accessible Open Graph image', () => {
     'name="twitter:card" content="summary_large_image"',
     'name="twitter:image" content="https://jrpasolini.tech/og.jpg"',
   ]) assert.match(html, new RegExp(tag));
+});
+
+test('career milestones link to the existing training section in all three languages', () => {
+  const career = html.split('id="carreira"')[1].split('id="projetos"')[0];
+  assert.match(career, /Marcos de formação/);
+  assert.match(career, /Santander Tech\+ — Ada Tech School/);
+  assert.match(career, /Engenharia de Software — Estácio/);
+  assert.match(career, /ainda em andamento/);
+  assert.match(career, /IA aplicada com MongoDB/);
+  assert.match(career, /href="#formacao-e-conquistas"/);
+  assert.equal(html.match(/id="formacao-e-conquistas"/g).length, 1);
+  for (const title of ['Marcos de formação', 'Tappe della formazione', 'Learning milestones']) {
+    assert.ok(bundle.includes(title), title);
+  }
+  assert.ok(bundle.includes('href:`#formacao-e-conquistas`'));
 });
