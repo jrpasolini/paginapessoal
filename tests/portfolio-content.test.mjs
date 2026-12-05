@@ -5,7 +5,7 @@ import test from 'node:test';
 const root = new URL('../', import.meta.url);
 const [html, bundle, sw, manifest] = await Promise.all([
   readFile(new URL('index.html', root), 'utf8'),
-  readFile(new URL('assets/routes-release-20261013-r7.js', root), 'utf8'),
+  readFile(new URL('assets/routes-release-20261204-r20.js', root), 'utf8'),
   readFile(new URL('sw.js', root), 'utf8'),
   readFile(new URL('manifest.webmanifest', root), 'utf8'),
 ]);
@@ -43,7 +43,7 @@ test('stale or misleading portfolio claims stay out of the public build', () => 
 });
 
 test('the service worker cache is bumped for the content release', () => {
-  assert.match(sw, /pasolini-flexible-release-20261204-r19/);
+  assert.match(sw, /pasolini-flexible-release-20261204-r20/);
   assert.doesNotMatch(sw, /pasolini-flexible-release-20261122-r18/);
   assert.doesNotMatch(sw, /pasolini-flexible-release-20261122-r17/);
   assert.doesNotMatch(sw, /pasolini-flexible-release-20261105-r16/);

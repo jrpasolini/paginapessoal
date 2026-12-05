@@ -61,7 +61,7 @@ if grep -rqF "paginapessoal" "$OUT" 2>/dev/null; then
 fi
 
 for required in "$OUT/index.html" "$OUT/sw.js" "$OUT/manifest.webmanifest" \
-                "$OUT/assets/index-release-20261013-r7.js"; do
+                "$OUT/assets/index-release-20261204-r20.js"; do
   if [ ! -f "$required" ]; then
     echo "ERRO: build incompleto, faltou $required" >&2
     exit 1
